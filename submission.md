@@ -1,0 +1,21 @@
+# Submission: Research Plan & Reasoning
+**Task:** Evaluating Open-Source AI Models for High-Level Python Competence Analysis
+
+## Research Plan (two paragraphs)
+I will perform a focused landscape scan to identify open-source models and tools that demonstrate code understanding—prioritizing code-specific LLMs, static analyzers, and educational analytics frameworks. Candidates will be filtered by permissive license, domain-specific training (Python/code tokens), context-window capacity, community maintenance, and benchmark evidence. For each shortlisted model I’ll prototype a small pipeline: run static analysis (lint/type checks) to surface clear syntactic/semantic issues, then prompt the model to (a) summarize the student’s approach, (b) generate 2–3 conceptual probing prompts, and (c) hypothesize likely misconceptions. This quick prototyping + prompt engineering step reveals which models naturally produce pedagogical outputs and which require instruction-tuning or a scaffolding layer.
+
+Applicability will be validated via a mixed-method evaluation: automated checks (format, absence of direct solutions), benchmark baselines (HumanEval/MBPP for coding knowledge), an LLM-as-judge pass where a rubric scores prompt quality, and human-in-the-loop review by Python educators on a curated golden set of student submissions. Success criteria include: prompts relevant to the student code, ability to surface known misconceptions in the golden set, and prompts that encourage explanation without providing full solutions. Promising models that fail pedagogical checks will be iterated on through targeted prompt engineering or fine-tuning and re-evaluated.
+
+## Reasoning (Required)
+**What makes a model suitable for high-level competence analysis?**  
+A suitable model must be code-aware (trained on large, quality code corpora), context-capable (large context windows for multi-file analysis), controllable or fine-tunable (to reliably generate pedagogical prompts), interpretable (so educators can trust outputs), ethically usable (permissive license and deployable under privacy constraints), and integrable with static analysis and human workflows.
+
+**How would you test whether a model generates meaningful prompts?**  
+Use layered evaluation: (A) automated unit tests for prompt structure and non-disclosure heuristics; (B) benchmark tests (HumanEval/MBPP) to ensure baseline coding knowledge; (C) LLM-as-judge scoring of generated prompts against a rubric (clarity, relevance, conceptual depth, non-giving-of-solution); (D) human expert review on a curated golden set measuring usefulness and ability to uncover misconceptions; (E) small classroom/pilot A/B tests to measure whether student responses to AI prompts show deeper explanation or reduced repeated misconceptions.
+
+**What trade-offs might exist between accuracy, interpretability, and cost?**  
+Higher accuracy often demands larger models and more compute, increasing cost and latency. Black-box high-accuracy models can reduce interpretability and educator trust; smaller or distilled models are cheaper and more interpretable but may miss subtle conceptual errors. Operational cost is also shifted to infrastructure and human validation when using open-source models. A practical system balances these via a hybrid stack: larger offline models for heavy analysis and rubric generation; distilled or smaller models for real-time prompts; and human-in-the-loop oversight for high-stakes decisions.
+
+**Why did you choose the model you evaluated, and what are its strengths or limitations?**  
+I evaluated **StarCoder** because it is heavily trained on code, performs well on code benchmarks, has an open/community-friendly license, and supports large contexts—important for multi-file student projects. Strengths: domain-specific token exposure to Python idioms, strong code-completion capabilities, and transparency for local deployment. Limitations: StarCoder is primarily a completion model (needs instruction-tuning or engineered prompts to generate pedagogical questioning reliably), it can hallucinate fixes or be over-confident, requires significant compute for large-scale deployment, and cannot alone infer a student's internal mental model—human pedagogical design and validation remain essential.
+
